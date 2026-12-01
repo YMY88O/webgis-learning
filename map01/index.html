@@ -33,6 +33,38 @@ console.log("[3]",map.getZoom ());
         const popupText="图们市（练习点位）"
         marker.bindPopup(popupText);
         console.log("[2]",popupText);
+        const practiceGeo={
+            "type":"FeatureCollection","features":[{"type":"Feature",
+            "geometry":{
+                "type":"Point",
+                "coordinates":[129.81, 42.81]
+            },
+            "properties": { "name": "练习线" }
+            },
+            {"type":"Feature",
+            "geometry":{
+                "type":"LineString",
+                "coordinates":[[129.78, 42.79], [129.80, 42.81], [129.82, 42.80]]
+            },
+            "properties":{
+                "name":"练习线"
+            }
+            },
+            {
+                "type":"Feature",
+                "geometry":{"type":"polygon",
+                    "coordinates":[[[129.77, 42.77], [129.79, 42.77], [129.79, 42.785], [129.77, 42.785], [129.77, 42.77]]]
+                },
+            "properties":{"name":"练习面"}
+            }
+        ]
+        };
+        const geoLayer=L.geoJSON(practiceGeo).addTo(map);
+        console.log("[4]",practiceGeo.features.length);
+        console.log("[5]",practiceGeo.features[0].geometry.type);
+        console.log("[6]",practiceGeo.features[1].geometry.type);
+        console.log("[7]",practiceGeo.features[2].geometry.type);
+        console.log("[8]",practiceGeo.features[2].geometry.coordinates[0].length);
         </script>
 </body>
 </html>
