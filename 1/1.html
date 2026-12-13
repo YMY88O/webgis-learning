@@ -1,58 +1,68 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <title>标记与弹窗</title>
-    <!-- 这一行取 Leaflet 1.7.1 的样式文件，图钉长什么样归它管 -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
-    <!-- 这一行取 Leaflet 1.7.1 的代码文件，页面里才有 L 这个简称 -->
-    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
-    <style>
-      /* #map 是给方框起的名字；height: 400px 给地图一块能看见的地方 */
-      #map { width: 100%; height: 400px; }
-    </style>
-</head>
-<body>
-    <!-- map 是给这个空方框起的名字 -->
-    <div id="map"></div>
-    <script>
-      // L 是 Leaflet 的简称；"map" 去 HTML 找 id="map" 那个方框
-      // [42.8, 129.8] 是纬度 42.8、经度 129.8，练习近似数，不是实测点位
-      // 13 是初始层级，数字越大看得越近
-      const map = L.map("map").setView([42.8, 129.8], 13);
-      // "[1]" 是编号字；map.getZoom() 取出当前层级，是 13。只在 Console 里看到
-      console.log("[1]", map.getZoom());
+// practiceGeo 是我给「这段手写地理数据」起的名字
+// 最外面这对大括号是一组带名字的东西，同行叫对象 object
+// "type" 是类型这一项；"FeatureCollection" 逐词 Feature 要素 + Collection 集合
+// 必须有：不写这一项，库不知道这串字里装了好几个要素
+const practiceGeo = {
+  "type": "FeatureCollection",
+  // "features" 是这一份里的每一个要素，值是一个数组（方括号，按编号排的格子）
+  // 今天放 3 个：第 0 个点、第 1 条线、第 2 块面
+  "features": [
+    // 第 0 个要素：点
+    {
+      "type": "Feature",
+      // "geometry" 是几何，也就是这个要素长什么样
+      "geometry": {
+        "type": "Point",
+        // 点只有一层方括号；GeoJSON 规矩先经度 129.81，后纬度 42.81
+        // 为什么不用 129.8：那个位置已有上一课的图钉，挪开一点才看得出是新点
+        "coordinates": [129.81, 42.81]
+      },
+      // "properties" 是属性表；今天只写一个名字，W5 按字段分色才用它，今天不用管
+      "properties": { "name": "练习点" }
+    },
+    // 第 1 个要素：线
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        // 线是两层方括号：外层装 3 个点，每格又是一对经纬度
+        // 三个数都在地图中心 [42.8,129.8] 附近，13 级才看得见
+        "coordinates": [[129.78, 42.79], [129.80, 42.81], [129.82, 42.80]]
+      },
+      "properties": { "name": "练习线" }
+    },
+    // 第 2 个要素：面
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        // 面是三层方括号：最外层装「有几圈」，中间装「这一圈几个点」，最里面是一对经纬度
+        // 四个角写 5 对：第一对 [129.77,42.77] 在最后又写了一次，叫首尾闭合
+        // 不重复最后一点，库不会自己补，面会画歪或不画
+        "coordinates": [[[129.77, 42.77], [129.79, 42.77], [129.79, 42.785], [129.77, 42.785], [129.77, 42.77]]]
+      },
+      "properties": { "name": "练习面" }
+    }
+  ]
+};
 
-      // L.marker 造一个图钉；方括号里还是那组练习经纬度
-      // marker 是我给这个图钉起的名字
-      const marker = L.marker([42.8, 129.8]);
-      // addTo(map) 把这个图钉加到刚才那张地图上；不写这行，网页上就没有图钉
-      marker.addTo(map);
+// geoLayer 是我给「这一层新形状」起的名字
+// L 是 Leaflet 的总名字；点号读「它里面的」；geoJSON 是里面那个函数（同行叫方法 method）
+// 圆括号表示现在让它跑一遍（同行叫调用 call）；括号里 practiceGeo 是第一个参数 argument
+// 我实查过 Leaflet 1.7.1 源码：geoJSON 与 coordsToLatLng 都在，它会把 [经度,纬度] 换成 Leaflet 要的 [纬度,经度]
+// addTo(map) 把这一层加到地图上；少了这一行，数据只是字，网页上什么都不会多
+const geoLayer = L.geoJSON(practiceGeo).addTo(map);
 
-      // popupText 是我给这串字起的名字；引号里的是一串字，不是取第几格
-      const popupText = "图们市（练习点位）";
-      // bindPopup 给图钉绑一个弹窗，点图钉才冒出来
-      marker.bindPopup(popupText);
-      // "[2]" 是编号字；popupText 是刚才那串字。只在 Console 里看到
-      console.log("[2]", popupText);
-    </script>
-</body>
-</html>
+// "[4]" 是编号字；features.length 数这一份里有几个要素，今天是 3
+// 只在 Console 里看到，网页上看不到
+console.log("[4]", practiceGeo.features.length);
+// "[5]" 是编号字；features[0] 按编号取第 0 格，再取它的 geometry.type
+console.log("[5]", practiceGeo.features[0].geometry.type);
+// "[6]" 是编号字；取第 1 个要素的形状类型
+console.log("[6]", practiceGeo.features[1].geometry.type);
+// "[7]" 是编号字；取第 2 个要素的形状类型
+console.log("[7]", practiceGeo.features[2].geometry.type);
+// "[8]" 是编号字；coordinates[0] 按编号取这个面的第 0 圈，.length 数这一圈有几对坐标
+// 结果是 5，因为首尾闭合多写了一次起点
+console.log("[8]", practiceGeo.features[2].geometry.coordinates[0].length);
 
-
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head><meta charset="UTF-8"><title>addTo 对照</title></head>
-<body>
-    <!-- box 是给这个空段落起的名字 -->
-    <p id="box"></p>
-    <script>
-      // text 是我给这串字起的名字；这一步只是把字存进名字，网页上还没写进去
-      const text = "还没写进网页";
-      // "[3]" 是编号字；text 是那串字。只在 Console 里看到
-      console.log("[3]", text);
-      // 下面这行如果敲上，网页上才会出现字；今天故意不敲
-      // document.getElementById("box").textContent = text;
-    </script>
-</body>
-</html>

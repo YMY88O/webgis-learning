@@ -31,9 +31,12 @@
         baseLayer.addTo(map);
         const imgUrl ="https://t0.tianditu.gov.cn/img_w/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=img&STYLE=default&TILEMATRIXSET=w&FORMAT=tiles&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&tk=a62494c005d8b30b87dfef2209f005d1";
     const imgLayer= L.tileLayer(imgUrl,{attribution: "天地图（国家地理信息公共服务平台）"}).addTo(map);
+    const gaodeMapUrl="https://webst01.is.autonavi.com/appmaptile?style=6&x={x}&y={y}&z={z}";
+    const gaodeMapLayer=L.tileLayer(gaodeMapUrl,{attribution:"底图：高德地图（临时看偏移用）"}).addTo(map);
     const baseMaps={
-    "矢量底          图":baseLayer,
-        "影像底图":imgLayer
+    "矢量底图":baseLayer,
+    "影像底图":imgLayer,
+    "高德影像（看偏移用）":gaodeMapLayer
     };
     L.control.layers(baseMaps).addTo(map);
 console.log("[3]",map.getZoom ());
@@ -47,7 +50,7 @@ console.log("[3]",map.getZoom ());
                 "type":"Point",
                 "coordinates":[129.81, 42.81]
             },
-            "properties": { "name": "练习线" }
+            "properties": { "name": "练习点" }
             },
             {"type":"Feature",
             "geometry":{
