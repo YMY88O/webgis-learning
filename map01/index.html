@@ -71,15 +71,12 @@ console.log("[3]",map.getZoom ());
         ]
         };
         const geoLayer=L.geoJSON(practiceGeo).addTo(map);
-        var P=L.CRS.EPSG3857.project(L.LatLng(48.2,129.8));
-        var back=L.CRS.EPSG3857.unproject(p);
+
         console.log("[4]",practiceGeo.features.length);
         console.log("[5]",practiceGeo.features[0].geometry.type);
         console.log("[6]",practiceGeo.features[1].geometry.type);
         console.log("[7]",practiceGeo.features[2].geometry.type);
         console.log("[8]",practiceGeo.features[2].geometry.coordinates[0].length);
-        console.log("[9]",p.x,p.y);
-        console.log("[10]",back.lat,back.lng);
         </script>
 </body>
 </html>
