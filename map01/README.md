@@ -7,5 +7,5 @@
 数据与坐标系：练习点位为手写 GeoJSON，WGS84 经纬度（EPSG:4326），单位是度，非实测位置；底图：天地图（国家地理信息公共服务平台）。
 
 范围清单：这一版做了什么／这一版不做什么。
-![alt text](image.png)
-![alt text](image.png)
+![alt text](desktop.png)
+![alt text](mobile.png)
